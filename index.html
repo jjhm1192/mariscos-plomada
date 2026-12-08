@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariscos Plomada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0e0e0e;--bg-card:#191919;--bg-hover:#1f1f1f;--bg-input:#111;
+  --copper:#c17f4e;--copper-h:#d4915e;--copper-bg:rgba(193,127,78,.12);
+  --green:#22c55e;--green-bg:rgba(34,197,94,.1);--green-b:rgba(34,197,94,.3);
+  --amber:#f59e0b;--amber-bg:rgba(245,158,11,.1);--amber-b:rgba(245,158,11,.3);
+  --red:#ef4444;--red-bg:rgba(239,68,68,.1);--red-b:rgba(239,68,68,.3);
+  --blue:#3b82f6;--blue-bg:rgba(59,130,246,.1);--blue-b:rgba(59,130,246,.3);
+  --gray:#6b7280;
+  --t:#fff;--t2:#a3a3a3;--t3:#737373;
+  --brd:rgba(255,255,255,.08);--brd-c:rgba(193,127,78,.3);
+  --r:8px;--rl:12px;--rf:9999px;
+  --ff:'Poppins',sans-serif;--fd:'Lora',serif;
+  --hh:72px;--sw:260px;--mw:1200px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff);background:var(--bg);color:var(--t);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit;border:none;background:none;outline:none}
+button{cursor:pointer}
+ul,ol{list-style:none}
+.container{max-width:var(--mw);margin:0 auto;padding:0 24px}
+.section{padding:64px 0}
+.hidden{display:none!important}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--brd);height:var(--hh)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:var(--mw);margin:0 auto;padding:0 24px}
+.hdr-logo{height:48px;width:auto}
+.hdr-nav{display:flex;gap:32px;align-items:center}
+.hdr-nav a{font-size:14px;color:var(--t2);transition:color .2s;position:relative;padding:4px 0}
+.hdr-nav a:hover,.hdr-nav a.active{color:var(--t)}
+.hdr-nav a.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--copper);border-radius:1px}
+.hdr-acts{display:flex;align-items:center;gap:12px}
+.btn-cart{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);transition:background .2s}
+.btn-cart:hover{background:rgba(255,255,255,.05)}
+.cart-bdg{position:absolute;top:4px;right:4px;background:var(--copper);color:#fff;font-size:11px;font-weight:600;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.btn-wa{display:flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid rgba(255,255,255,.2);border-radius:var(--rf);font-size:14px;font-weight:500;transition:all .2s}
+.btn-wa:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.05)}
+.btn-wa svg{color:#25D366}
+.btn-erp{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--r);color:var(--t3);transition:all .2s}
+.btn-erp:hover{background:rgba(255,255,255,.05);color:var(--copper)}
+.btn-menu{display:none;width:44px;height:44px;align-items:center;justify-content:center;border-radius:var(--r)}
+
+/* MOBILE MENU */
+.mmenu{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);display:flex;flex-direction:column;padding:24px;transform:translateX(100%);transition:transform .3s}
+.mmenu.open{transform:translateX(0)}
+.mmenu-top{display:flex;justify-content:flex-end;margin-bottom:48px}
+.mmenu nav{display:flex;flex-direction:column;gap:24px}
+.mmenu nav a{font-size:22px;font-weight:500;color:var(--t2)}
+.mmenu nav a.active{color:var(--t)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--r);font-size:15px;font-weight:500;transition:all .2s;white-space:nowrap}
+.btn-p{background:var(--copper);color:#fff}.btn-p:hover{background:var(--copper-h)}
+.btn-o{border:1px solid rgba(255,255,255,.2);color:var(--t)}.btn-o:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.05)}
+.btn-oc{border:1px solid var(--brd-c);color:var(--copper)}.btn-oc:hover{background:var(--copper-bg)}
+.btn-sm{padding:8px 16px;font-size:13px}
+.btn-lg{padding:14px 28px;font-size:16px}
+.btn-full{width:100%}
+.btn-ghost{color:var(--t2);padding:8px 0;font-weight:400}.btn-ghost:hover{color:var(--t)}
+
+/* CARDS */
+.card{background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:var(--rf);font-size:12px;font-weight:500}
+.bdg-g{background:var(--green-bg);color:var(--green);border:1px solid var(--green-b)}
+.bdg-a{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-b)}
+.bdg-c{background:var(--copper-bg);color:var(--copper);border:1px solid var(--brd-c)}
+.bdg-b{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-b)}
+.bdg-gr{background:rgba(107,114,128,.1);color:var(--gray);border:1px solid rgba(107,114,128,.3)}
+.bdg-r{background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+
+/* PRODUCT GRID */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pcard{background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);overflow:hidden;cursor:pointer;transition:all .3s}
+.pcard:hover{border-color:var(--brd-c);transform:translateY(-2px)}
+.pcard-img{position:relative;height:220px;overflow:hidden;background:#111}
+.pcard-img img{width:100%;height:100%;object-fit:cover}
+.pcard-bdg{position:absolute;top:12px;left:12px}
+.pcard-body{padding:16px}
+.pcard-name{font-size:16px;font-weight:600;margin-bottom:4px}
+.pcard-price{font-size:18px;font-weight:700;color:var(--copper)}
+.pcard-unit{font-size:13px;color:var(--t2);font-weight:400}
+.pcard-pres{font-size:12px;color:var(--t3);margin-top:4px}
+.pcard-act{padding:0 16px 16px}
+.pcard-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--brd-c);border-radius:var(--r);color:var(--copper);font-size:14px;font-weight:500;transition:all .2s}
+.pcard-btn:hover{background:var(--copper-bg)}
+.pcard-btn.off{opacity:.4;cursor:default}
+.pcard-btn.off:hover{background:none}
+
+/* DETAIL */
+.det-lay{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.det-img{border-radius:var(--rl);overflow:hidden;background:#111}
+.det-img img{width:100%;height:auto}
+.det-info{display:flex;flex-direction:column;gap:16px}
+.det-bc{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3);flex-wrap:wrap;margin-bottom:8px}
+.det-bc a{color:var(--t3);transition:color .2s}.det-bc a:hover{color:var(--copper)}
+.det-bc .cur{color:var(--copper)}
+.det-feat{display:flex;gap:32px;margin-top:16px;padding-top:24px;border-top:1px solid var(--brd)}
+.det-fi{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.det-fi svg{color:var(--t2)}
+.det-fi span{font-size:12px;color:var(--t2);max-width:100px}
+
+/* STEPPER */
+.stepper{display:flex;align-items:center;border:1px solid var(--brd);border-radius:var(--r);overflow:hidden}
+.stepper button{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--t2);transition:all .2s}
+.stepper button:hover{background:rgba(255,255,255,.05);color:var(--t)}
+.stepper-val{flex:1;text-align:center;font-size:16px;font-weight:600;min-width:80px}
+
+/* STEP INDICATOR */
+.steps{display:flex;align-items:center;margin-bottom:32px}
+.stp{display:flex;align-items:center;gap:8px}
+.stp-n{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;border:2px solid var(--brd);color:var(--t3);flex-shrink:0}
+.stp.on .stp-n{background:var(--copper);border-color:var(--copper);color:#fff}
+.stp.ok .stp-n{background:var(--green);border-color:var(--green);color:#fff}
+.stp-l{font-size:14px;color:var(--t3);white-space:nowrap}
+.stp.on .stp-l{color:var(--t);font-weight:500}
+.stp-line{flex:1;height:2px;background:var(--brd);margin:0 12px;min-width:20px}
+
+/* CART ITEM */
+.ci{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--brd)}
+.ci:last-child{border-bottom:none}
+.ci-img{width:80px;height:80px;border-radius:var(--r);overflow:hidden;flex-shrink:0;background:#111}
+.ci-img img{width:100%;height:100%;object-fit:cover}
+.ci-info{flex:1;display:flex;flex-direction:column;gap:4px}
+.ci-name{font-size:15px;font-weight:600}
+.ci-meta{font-size:13px;color:var(--t2)}
+.ci-price{font-size:16px;font-weight:700;color:var(--copper)}
+.ci-rm{color:var(--t3);transition:color .2s;padding:4px}
+.ci-rm:hover{color:var(--red)}
+
+/* SHIPPING BAR */
+.ship-bar{height:6px;background:var(--brd);border-radius:3px;overflow:hidden;margin:12px 0}
+.ship-fill{height:100%;background:var(--green);border-radius:3px;transition:width .4s}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.fl{font-size:14px;font-weight:500}
+.fl .req{color:var(--copper)}
+.fi{padding:12px 16px;background:var(--bg-input);border:1px solid var(--brd);border-radius:var(--r);font-size:15px;transition:border-color .2s;color:var(--t)}
+.fi:focus{border-color:var(--copper)}
+.fi::placeholder{color:var(--t3)}
+.fh{font-size:12px;color:var(--t3)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chk-l{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.chk-l input[type=checkbox]{width:18px;height:18px;accent-color:var(--copper)}
+.chk-l a{color:var(--copper);text-decoration:underline}
+
+/* INFO CARDS */
+.icard{display:flex;gap:12px;padding:16px;background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);align-items:flex-start}
+.icard svg{flex-shrink:0;color:var(--copper);margin-top:2px}
+.icard p{font-size:13px;color:var(--t2);line-height:1.5}
+.icard-c{border-color:var(--brd-c)}
+
+/* FOOTER */
+.ftr{border-top:1px solid var(--brd);padding:32px 0 24px;margin-top:64px}
+.ftr-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.ftr-logo{height:36px;width:auto}
+.ftr-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ftr-lk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);transition:color .2s}
+.ftr-lk:hover{color:var(--t2)}
+.ftr-disc{text-align:center;font-size:11px;color:var(--t3);margin-top:20px;padding-top:20px;border-top:1px solid var(--brd)}
+
+/* WA FLOAT */
+.waf{position:fixed;bottom:24px;right:24px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:transform .2s}
+.waf:hover{transform:scale(1.08)}
+.waf svg{color:#fff}
+
+/* TOAST */
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:300;padding:12px 24px;background:var(--bg-card);border:1px solid var(--brd-c);border-radius:var(--rf);font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+
+/* FILTER TABS */
+.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.ftab{padding:8px 20px;border-radius:var(--rf);font-size:14px;color:var(--t2);border:1px solid var(--brd);transition:all .2s}
+.ftab:hover{color:var(--t);border-color:rgba(255,255,255,.2)}
+.ftab.on{background:var(--copper);border-color:var(--copper);color:#fff;font-weight:500}
+
+/* HERO */
+.hero{min-height:calc(100vh - var(--hh));display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url('img/cola-langosta.jpg');background-size:cover;background-position:center left}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(14,14,14,.25) 0%,rgba(14,14,14,.7) 45%,rgba(14,14,14,.92) 65%,var(--bg) 85%)}
+.hero-ct{position:relative;z-index:1;max-width:520px;margin-left:auto;padding-right:0}
+.hero-sub{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--copper);margin-bottom:16px;font-weight:500}
+.hero-t{font-family:var(--fd);font-size:44px;font-weight:600;line-height:1.2;margin-bottom:16px}
+.hero-del{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--t2);margin-bottom:32px}
+.hero-del svg{color:var(--copper);flex-shrink:0}
+.hero-acts{display:flex;gap:16px;flex-wrap:wrap}
+.hero-tagline{font-size:14px;color:var(--t2);margin-top:40px;font-style:italic;letter-spacing:.02em}
+
+/* HOW IT WORKS */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}
+.how-s{display:flex;flex-direction:column;align-items:center;gap:14px}
+.how-n{width:48px;height:48px;border-radius:50%;background:var(--copper);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.how-s h4{font-size:15px;font-weight:600}
+.how-s p{font-size:13px;color:var(--t2);max-width:220px}
+.how-ic{color:var(--copper);margin-top:4px}
+
+/* FEATURED */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* ABOUT SECTION */
+.about-sec{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-img{border-radius:var(--rl);height:280px;background:linear-gradient(135deg,rgba(193,127,78,.15),rgba(14,14,14,.9));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.about-ct h3{font-family:var(--fd);font-size:30px;margin-bottom:16px}
+.about-ct p{color:var(--t2);margin-bottom:16px;line-height:1.7}
+.about-ct a{color:var(--copper);font-weight:500}.about-ct a:hover{text-decoration:underline}
+
+/* COMPROMISO */
+.comp-card{display:flex;gap:20px;padding:24px;align-items:flex-start}
+.comp-ic{width:48px;height:48px;border-radius:50%;background:var(--copper-bg);border:1px solid var(--brd-c);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.comp-ic svg{color:var(--copper)}
+
+/* ERP */
+.erp-lay{display:flex;min-height:100vh}
+.erp-sb{width:var(--sw);background:var(--bg-card);border-right:1px solid var(--brd);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100}
+.erp-sb-logo{padding:20px 24px;border-bottom:1px solid var(--brd)}
+.erp-sb-logo img{height:40px}
+.erp-sb-nav{flex:1;padding:12px}
+.erp-ni{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r);font-size:14px;color:var(--t2);transition:all .2s;margin-bottom:2px}
+.erp-ni:hover{color:var(--t);background:rgba(255,255,255,.03)}
+.erp-ni.on{color:var(--copper);background:var(--copper-bg);font-weight:500}
+.erp-ni svg{flex-shrink:0}
+.erp-sb-ft{padding:16px 24px;border-top:1px solid var(--brd)}
+.erp-sb-ft a{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3);transition:color .2s;margin-bottom:8px}
+.erp-sb-ft a:hover{color:var(--t2)}
+.erp-sb-ft .erp-logout{color:var(--copper);margin-bottom:16px}
+.erp-sb-ft .erp-logout:hover{color:#e09050}
+.erp-sb-user{display:flex;align-items:center;gap:10px;margin-top:12px}
+.erp-av{width:32px;height:32px;border-radius:50%;background:var(--copper);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+.erp-uinfo .nm{font-weight:500;font-size:13px}.erp-uinfo .rl{color:var(--t3);font-size:11px}
+.erp-main{margin-left:var(--sw);flex:1;min-height:100vh}
+.erp-top{height:64px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:var(--bg)}
+.erp-bc{font-size:13px;color:var(--t3)}.erp-bc span{color:var(--t)}
+.erp-top-acts{display:flex;align-items:center;gap:16px}
+.erp-search{display:flex;align-items:center;gap:8px;padding:8px 16px;background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rf);min-width:260px}
+.erp-search input{background:none;border:none;color:var(--t);font-size:13px;flex:1;width:100%}
+.erp-search input::placeholder{color:var(--t3)}
+.erp-notif{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--r)}
+.erp-notif:hover{background:rgba(255,255,255,.05)}
+.erp-nb{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;background:var(--red);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.erp-ct{padding:32px}
+.erp-ch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}
+.erp-ch h1{font-size:28px;font-weight:600}
+.erp-ch .date{font-size:14px;color:var(--t2);margin-top:4px}
+
+/* KPIs */
+.kpi-g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:32px}
+.kpi{padding:20px;background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl)}
+.kpi-lb{font-size:13px;color:var(--t2);margin-bottom:4px}
+.kpi-v{font-size:28px;font-weight:700}
+.kpi-ch{display:flex;align-items:center;gap:4px;font-size:12px;margin-top:4px}
+.kpi-ch.up{color:var(--green)}.kpi-ch.dn{color:var(--red)}.kpi-ch.nt{color:var(--t3)}
+.kpi-sub{font-size:12px;color:var(--t3);margin-top:4px}
+
+/* DATA TABLE */
+.dtbl{width:100%;border-collapse:collapse}
+.dtbl th{text-align:left;font-size:12px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border-bottom:1px solid var(--brd)}
+.dtbl td{padding:14px 16px;border-bottom:1px solid var(--brd);font-size:14px}
+.dtbl tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ALERTS */
+.alert-i{display:flex;align-items:flex-start;gap:12px;padding:12px 0}
+.alert-i:not(:last-child){border-bottom:1px solid var(--brd)}
+
+/* BAR CHART */
+.bci{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bc-lb{font-size:14px;width:150px;flex-shrink:0}
+.bc-bar{flex:1;height:28px;background:var(--brd);border-radius:4px;overflow:hidden}
+.bc-fill{height:100%;background:var(--copper);border-radius:4px;transition:width .6s}
+.bc-val{font-size:14px;font-weight:600;width:30px;text-align:right}
+
+/* ERP LOGIN */
+.erp-login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.erp-login-card{width:100%;max-width:400px;padding:48px 32px;background:var(--bg-card);border:1px solid var(--brd);border-radius:16px;text-align:center}
+.erp-login-card img{height:56px;margin:0 auto 24px}
+.erp-login-card h2{font-size:22px;font-weight:600;margin-bottom:8px}
+.erp-login-card>p{font-size:14px;color:var(--t2);margin-bottom:32px}
+.erp-login-card .fg{text-align:left}
+
+/* ERP MOBILE */
+.erp-mh{display:none;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--brd);background:var(--bg)}
+.erp-mt{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg-card);border-top:1px solid var(--brd);z-index:100;padding:8px 0}
+.erp-mtab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;font-size:11px;color:var(--t3)}
+.erp-mtab.on{color:var(--copper)}
+
+/* CHECKOUT LAYOUT */
+.ck-lay{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+.ord-sum{position:sticky;top:calc(var(--hh) + 24px);background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);padding:24px}
+.ord-sum h3{font-size:18px;font-weight:600;margin-bottom:16px}
+.os-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--brd)}
+.os-item:last-of-type{border-bottom:none}
+.os-item img{width:60px;height:60px;border-radius:var(--r);object-fit:cover}
+.os-totals{padding-top:16px;border-top:1px solid var(--brd);margin-top:8px}
+
+/* PEDIDO RECIBIDO */
+.suc-ic{width:72px;height:72px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.suc-ic svg{color:#fff}
+.wn-step{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.wn-n{width:32px;height:32px;border-radius:50%;background:var(--copper-bg);border:1px solid var(--brd-c);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--copper);flex-shrink:0}
+
+/* MODAL */
+.modal-ov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{background:var(--bg-card);border:1px solid var(--brd);border-radius:16px;padding:32px;max-width:400px;width:100%;text-align:center}
+.modal-ic{width:56px;height:56px;border-radius:50%;background:var(--red-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.modal-ic svg{color:var(--red)}
+
+/* NOSOTROS */
+.nos-hero{padding:80px 0 48px;text-align:center}
+.nos-hero h1{font-family:var(--fd);font-size:36px;margin-bottom:12px}
+.nos-hero p{color:var(--t2);font-size:16px;max-width:600px;margin:0 auto;line-height:1.7}
+.nos-story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.nos-txt h2{font-family:var(--fd);font-size:28px;margin-bottom:20px}
+.nos-txt p{color:var(--t2);line-height:1.8;margin-bottom:16px}
+.nos-visual{border-radius:var(--rl);overflow:hidden;background:linear-gradient(135deg,rgba(193,127,78,.2),rgba(14,14,14,.95));display:flex;align-items:center;justify-content:center;min-height:320px}
+.nos-visual img{width:160px;height:auto;opacity:.7}
+.nos-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.nos-val{padding:28px 24px;background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);text-align:center}
+.nos-val-ic{width:52px;height:52px;border-radius:50%;background:var(--copper-bg);border:1px solid var(--brd-c);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.nos-val-ic svg{color:var(--copper)}
+.nos-val h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.nos-val p{font-size:14px;color:var(--t2);line-height:1.6}
+.nos-cta{text-align:center;padding:48px 0 0}
+.nos-cta p{color:var(--t2);margin-bottom:20px;font-size:16px}
+
+/* B2B */
+.b2b-hero{padding:80px 0 48px;text-align:center}
+.b2b-hero h1{font-family:var(--fd);font-size:36px;margin-bottom:12px}
+.b2b-hero p{color:var(--t2);font-size:16px;max-width:640px;margin:0 auto;line-height:1.7}
+.b2b-props{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.b2b-prop{padding:28px 24px;background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);text-align:center}
+.b2b-prop-ic{width:52px;height:52px;border-radius:50%;background:var(--copper-bg);border:1px solid var(--brd-c);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.b2b-prop-ic svg{color:var(--copper)}
+.b2b-prop h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.b2b-prop p{font-size:14px;color:var(--t2);line-height:1.6}
+.b2b-consig{background:var(--bg-card);border:1px solid var(--brd-c);border-radius:var(--rl);padding:32px;display:flex;gap:20px;align-items:flex-start}
+.b2b-consig-ic{width:48px;height:48px;border-radius:50%;background:var(--copper-bg);border:1px solid var(--brd-c);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.b2b-consig-ic svg{color:var(--copper)}
+.b2b-form{background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);padding:32px;max-width:600px;margin:0 auto}
+.b2b-form h3{font-family:var(--fd);font-size:22px;margin-bottom:8px;text-align:center}
+.b2b-form p{color:var(--t2);font-size:14px;margin-bottom:24px;text-align:center}
+.b2b-field{margin-bottom:16px}
+.b2b-field label{display:block;font-size:13px;color:var(--t2);margin-bottom:6px;font-weight:500}
+.b2b-field input,.b2b-field select,.b2b-field textarea{width:100%;padding:12px 14px;background:var(--bg-input);border:1px solid var(--brd);border-radius:var(--r);color:var(--t);font-size:14px;transition:border-color .2s}
+.b2b-field input:focus,.b2b-field select:focus,.b2b-field textarea:focus{border-color:var(--copper)}
+.b2b-field textarea{height:100px;resize:vertical}
+.b2b-cta-sec{text-align:center;padding:32px 0 0}
+
+/* CONTACTO */
+.ct-hero{padding:80px 0 48px;text-align:center}
+.ct-hero h1{font-family:var(--fd);font-size:36px;margin-bottom:12px}
+.ct-hero p{color:var(--t2);font-size:16px;max-width:560px;margin:0 auto;line-height:1.7}
+.ct-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ct-card{background:var(--bg-card);border:1px solid var(--brd);border-radius:var(--rl);padding:28px 24px;text-align:center}
+.ct-card-ic{width:52px;height:52px;border-radius:50%;background:var(--copper-bg);border:1px solid var(--brd-c);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.ct-card-ic svg{color:var(--copper)}
+.ct-card h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.ct-card p{font-size:14px;color:var(--t2);line-height:1.6}
+.ct-card a{color:var(--copper);font-weight:500;display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px}
+.ct-card a:hover{text-decoration:underline}
+.ct-wa-sec{text-align:center;padding:32px 0 0}
+.ct-wa-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;background:#25D366;color:#fff;border-radius:var(--rf);font-size:16px;font-weight:600;transition:all .2s}
+.ct-wa-btn:hover{background:#1ebe5d;transform:translateY(-1px)}
+.ct-wa-btn svg{color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .det-lay{grid-template-columns:1fr;gap:32px}
+  .about-sec{grid-template-columns:1fr}
+  .ck-lay{grid-template-columns:1fr}.ord-sum{position:static}
+  .kpi-g{grid-template-columns:repeat(2,1fr)}
+  .erp-sb{display:none}.erp-main{margin-left:0}
+  .erp-mh{display:flex}.erp-mt{display:flex}
+  .erp-ct{padding:16px;padding-bottom:80px}
+  .how{grid-template-columns:1fr;gap:40px}
+  .nos-story{grid-template-columns:1fr}
+  .nos-vals{grid-template-columns:repeat(3,1fr)}
+  .b2b-props{grid-template-columns:repeat(3,1fr)}
+  .ct-cards{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .hdr-nav,.btn-wa{display:none}.btn-menu{display:flex}
+  .hero-t{font-size:32px}
+  .hero-bg{background-position:center}
+  .hero-overlay{background:linear-gradient(to top,var(--bg) 0%,rgba(14,14,14,.85) 30%,rgba(14,14,14,.5) 70%,rgba(14,14,14,.3) 100%)}
+  .hero-ct{margin-left:0;text-align:center;padding:0}
+  .btn-erp{display:none}
+  .pgrid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+  .container{padding:0 16px}.section{padding:48px 0}
+  .kpi-g{grid-template-columns:1fr 1fr}
+  .ftr-in{flex-direction:column;align-items:flex-start}
+  .ftr-links{flex-direction:column;align-items:flex-start;gap:12px}
+  .det-feat{gap:20px}
+  .erp-top{padding:0 16px}.erp-search{min-width:0;flex:1}
+  .nos-vals{grid-template-columns:1fr}
+  .nos-hero h1,.b2b-hero h1,.ct-hero h1{font-size:28px}
+  .b2b-props{grid-template-columns:1fr}
+  .b2b-consig{flex-direction:column;text-align:center}
+  .ct-cards{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .feat-grid{grid-template-columns:1fr}
+  .hero-acts{flex-direction:column}.hero-acts .btn{width:100%}
+  .steps{gap:0}.stp-l{font-size:12px}.stp-line{min-width:16px;margin:0 8px}
+  .kpi-g{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+<div id="mmenu" class="mmenu">
+  <div class="mmenu-top"><button onclick="toggleMenu()" aria-label="Cerrar"></button></div>
+  <nav></nav>
+</div>
+<div id="modal-ov" class="modal-ov hidden"></div>
+
+<script>
+/* ======== ICONS ======== */
+function I(n,s){
+  s=s||20;
+  var d={
+    cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+    menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
+    x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    'al':'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+    'ar':'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+    check:'<polyline points="20 6 9 17 4 12"/>',
+    'cc':'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+    clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    ig:'<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+    truck:'<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+    search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+    clip:'<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>',
+    pkg:'<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+    users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    barchart:'<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    minus:'<line x1="5" y1="12" x2="19" y2="12"/>',
+    trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    refresh:'<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+    'cd':'<polyline points="6 9 12 15 18 9"/>',
+    'cr':'<polyline points="9 18 15 12 9 6"/>',
+    warn:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+    cal:'<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    snow:'<line x1="12" y1="2" x2="12" y2="22"/><line x1="4.93" y1="7" x2="19.07" y2="17"/><line x1="19.07" y1="7" x2="4.93" y2="17"/>',
+    shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
+    scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    lock:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/>',
+    mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+    building:'<rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+    handshake:'<path d="M11 17a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1z"/><path d="M18 17a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1z"/><path d="m6 10-3 3 3 3"/><path d="m18 10 3 3-3 3"/>',
+    star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    map:'<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
+  };
+  if(!d[n])return '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d[n]+'</svg>';
+}
+function WA(s){
+  s=s||24;
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>';
+}
+
+/* ======== SUPABASE ======== */
+var SB_URL='https://dzavkrtcsqxmvliuziyo.supabase.co';
+var SB_KEY='sb_publishable_9UVMzyEh2uhebM97WhLAJg_8luLSED7';
+var sb=null;
+var sbOk=false;
+try{
+  if(typeof supabase!=='undefined'&&supabase.createClient){
+    sb=supabase.createClient(SB_URL,SB_KEY);
+    sbOk=true;
+  }
+}catch(e){console.warn('Supabase no disponible:',e);}
+
+/* ======== DATA ======== */
+/* Productos de respaldo cuando Supabase no está disponible */
+var P_FALLBACK=[
+  {id:'fb-1',nm:'Cola de langosta',pr:850,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'mariscos',desc:'Cola de langosta del Caribe, corte premium.',aw:0.5,img:'img/cola-langosta.jpg',av:true,con:false,slug:'cola-langosta',mk:0.5,sk:0.25},
+  {id:'fb-2',nm:'Callos de hacha media luna',pr:580,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'mariscos',desc:'Callos de hacha en corte media luna, frescos del Golfo.',aw:0.5,img:'img/callos-media-luna.jpg',av:true,con:false,slug:'callos-media-luna',mk:0.5,sk:0.25},
+  {id:'fb-3',nm:'Langostinos',pr:420,u:'kg',ps:'fija',fw:1,fu:'bolsa de 1 kg',fp:420,cat:'mariscos',desc:'Langostinos del Pacífico, presentación de 1 kg.',aw:1,img:'img/langostinos.jpg',av:true,con:false,slug:'langostinos',mk:1,sk:0.5},
+  {id:'fb-4',nm:'Pulpo cocido',pr:380,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'mariscos',desc:'Pulpo cocido listo para preparar.',aw:0.5,img:'img/pulpo-cocido.jpg',av:true,con:false,slug:'pulpo-cocido',mk:0.5,sk:0.25},
+  {id:'fb-5',nm:'Robalo entero',pr:290,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'pescados',desc:'Robalo entero fresco, ideal para filetear.',aw:0.5,img:'img/robalo.jpg',av:true,con:false,slug:'robalo',mk:0.5,sk:0.25},
+  {id:'fb-6',nm:'Salmón porcionado',pr:490,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'pescados',desc:'Porciones de salmón atlántico, listas para cocinar.',aw:0.5,img:'img/salmon-porcionado.jpg',av:true,con:false,slug:'salmon-porcionado',mk:0.5,sk:0.25},
+  {id:'fb-7',nm:'Hueva de lisa',pr:0,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'especiales',desc:'Hueva de lisa fresca de temporada. Consultar disponibilidad.',aw:0.5,img:'img/hueva-lisa.jpg',av:true,con:true,slug:'hueva-lisa',mk:0.5,sk:0.25},
+  {id:'fb-8',nm:'Lonja de salmón',pr:520,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'pescados',desc:'Lonja entera de salmón para cortar a tu gusto.',aw:0.5,img:'img/lonja-salmon.jpg',av:true,con:false,slug:'lonja-salmon',mk:0.5,sk:0.25},
+  {id:'fb-9',nm:'Pulpa de camarón',pr:320,u:'kg',ps:'fija',fw:0.5,fu:'bolsa de 500g',fp:160,cat:'mariscos',desc:'Pulpa de camarón limpia, presentación de 500g.',aw:0.5,img:'img/pulpa-camaron.jpg',av:true,con:false,slug:'pulpa-camaron',mk:0.5,sk:0.25},
+  {id:'fb-10',nm:'Steak de atún',pr:390,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'pescados',desc:'Steak de atún aleta amarilla, corte grueso.',aw:0.5,img:'img/steak-atun.jpg',av:true,con:false,slug:'steak-atun',mk:0.5,sk:0.25},
+  {id:'fb-11',nm:'Cubitos de atún',pr:410,u:'kg',ps:'fija',fw:0.2,fu:'bolsa de 200g',fp:82,cat:'pescados',desc:'Cubitos de atún listos para poke o ceviche.',aw:0.2,img:'img/cubitos-atun.jpg',av:true,con:false,slug:'cubitos-atun',mk:0.2,sk:0.1,nw:true},
+  {id:'fb-12',nm:'Filetes de mojarra',pr:180,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'pescados',desc:'Filetes de mojarra tilapia, limpios y sin espinas.',aw:0.5,img:'img/filetes-mojarra.jpg',av:true,con:false,slug:'filetes-mojarra',mk:0.5,sk:0.25},
+  {id:'fb-13',nm:'Mejillones',pr:190,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'mariscos',desc:'Mejillones con concha, frescos.',aw:0.5,img:'img/mejillones.jpg',av:true,con:false,slug:'mejillones',mk:0.5,sk:0.25,nw:true},
+  {id:'fb-14',nm:'Hueva de naca',pr:0,u:'kg',ps:'var',fw:null,fu:null,fp:null,cat:'especiales',desc:'Hueva de naca, producto de temporada. Consultar.',aw:0.5,img:'img/hueva-naca.jpg',av:true,con:true,slug:'hueva-naca',mk:0.5,sk:0.25},
+  {id:'fb-15',nm:'Manos de cangrejo moro',pr:650,u:'kg',ps:'fija',fw:1,fu:'bolsa de 1 kg',fp:650,cat:'especiales',desc:'Manos de cangrejo moro, presentación de 1 kg.',aw:1,img:'img/manos-cangrejo.jpg',av:true,con:false,slug:'manos-cangrejo',mk:1,sk:0.5,nw:true}
+];
+
+var P=P_FALLBACK.slice();
+
+async function loadProducts(){
+  if(!sbOk||!sb){return;}
+  try{
+    var res=await sb.from('productos').select('*').eq('activo',true).order('orden');
+    if(res.error){console.error('Error cargando productos:',res.error);return;}
+    P=res.data.map(function(p){
+      var isFija=p.presentacion_tipo==='fija';
+      var pesoKg=p.presentacion_peso_g?p.presentacion_peso_g/1000:null;
+      var esCon=Number(p.precio_kg)===0;
+      var fuLabel=null;
+      if(isFija&&pesoKg){
+        fuLabel=pesoKg>=1?('bolsa de '+pesoKg+' kg'):('bolsa de '+p.presentacion_peso_g+'g');
+      }
+      return {
+        id:p.id,nm:p.nombre,pr:Number(p.precio_kg),u:'kg',
+        ps:isFija?'fija':'var',fw:pesoKg,fu:fuLabel,
+        fp:isFija&&!esCon&&pesoKg?Number(p.precio_kg)*pesoKg:null,
+        cat:p.categoria==='mariscos_especiales'?'especiales':p.categoria,
+        desc:p.descripcion||'',aw:isFija&&pesoKg?pesoKg:0.5,
+        img:p.imagen_url||('img/'+p.slug+'.jpg'),av:p.disponible,
+        con:esCon,slug:p.slug,mk:0.5,sk:0.25
+      };
+    });
+    render();
+  }catch(e){console.error('Error cargando productos:',e);}
+}
+
+/* ======== STATE ======== */
+var S={
+  page:'inicio',
+  cart:[],
+  filter:'todo',
+  detailQty:1,
+  erp:false,
+  erpMod:'dashboard',
+  orderNum:null,
+  orderPhone:'',
+  orderName:'',
+  erpUserName:'',
+  erpUserInitials:'',
+  erpUserRole:'',
+  dashData:null
+};
+
+/* ======== UTILS ======== */
+function $(id){return document.getElementById(id)}
+function fmt(n){return '$'+n.toLocaleString('es-MX')}
+function cartCount(){return S.cart.reduce(function(a,b){return a+b.qty},0)}
+function cartSub(){
+  var t=0;
+  S.cart.forEach(function(c){
+    var p=P.find(function(x){return x.id===c.id});
+    if(!p)return;
+    if(p.ps==='fija')t+=(p.fp||0)*c.qty;
+    else t+=p.pr*c.qty;
+  });
+  return t;
+}
+function ship(sub){return sub>=800?0:40}
+function toast(msg){
+  var t=$('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2500);
+}
+function nav(pg,arg){
+  S.page=pg;
+  if(arg!==undefined)S.pageArg=arg;
+  render();
+  window.scrollTo(0,0);
+}
+function toggleMenu(){
+  $('mmenu').classList.toggle('open');
+}
+
+/* ======== COMPONENTS ======== */
+function hdr(active){
+  var cc=cartCount();
+  var badge=cc>0?'<span class="cart-bdg">'+cc+'</span>':'';
+  return '<header class="hdr"><div class="hdr-in">'+
+    '<a href="#inicio" onclick="nav(\'inicio\');return false"><img src="img/logo-blanco.png" alt="Plomada" class="hdr-logo"></a>'+
+    '<nav class="hdr-nav">'+
+      '<a href="#catalogo" onclick="nav(\'catalogo\');return false"'+(active==='catalogo'?' class="active"':'')+'>Catálogo</a>'+
+      '<a href="#nosotros" onclick="nav(\'nosotros\');return false"'+(active==='nosotros'?' class="active"':'')+'>Nosotros</a>'+
+      '<a href="#b2b" onclick="nav(\'b2b\');return false"'+(active==='b2b'?' class="active"':'')+'>B2B</a>'+
+      '<a href="#contacto" onclick="nav(\'contacto\');return false"'+(active==='contacto'?' class="active"':'')+'>Contacto</a>'+
+    '</nav>'+
+    '<div class="hdr-acts">'+
+      '<button class="btn-cart" onclick="nav(\'carrito\')" title="Carrito">'+I('cart',22)+badge+'</button>'+
+      '<a href="https://wa.me/522722730007" target="_blank" class="btn-wa">'+WA(18)+' WhatsApp</a>'+
+      '<button class="btn-erp" onclick="nav(\'erp-login\')" title="Panel administrativo">'+I('lock',20)+'</button>'+
+      '<button class="btn-menu" onclick="toggleMenu()">'+I('menu',24)+'</button>'+
+    '</div>'+
+  '</div></header>';
+}
+
+function ftr(){
+  return '<footer class="ftr"><div class="container">'+
+    '<div class="ftr-in">'+
+      '<img src="img/logo-blanco.png" alt="Plomada" class="ftr-logo">'+
+      '<div class="ftr-links">'+
+        '<span class="ftr-lk">'+I('pin',14)+' Orizaba, Veracruz</span>'+
+        '<span class="ftr-lk">'+I('phone',14)+' 272 273 0007</span>'+
+        '<span class="ftr-lk">'+I('clock',14)+' 7:00 – 14:00</span>'+
+        '<a href="#privacidad" class="ftr-lk" onclick="nav(\'privacidad\');return false">Aviso de Privacidad</a>'+
+        '<a href="https://instagram.com/mariscosplomada" target="_blank" class="ftr-lk">'+I('ig',14)+' @mariscosplomada</a>'+
+      '</div>'+
+    '</div>'+
+    '<div class="ftr-disc">Precios estimados vigentes de octubre a diciembre de 2026. Sujetos a cambio según disponibilidad y temporada. El precio final se confirma al momento del pesaje.</div>'+
+  '</div></footer>';
+}
+
+function waFloat(){
+  return '<a href="https://wa.me/522722730007" target="_blank" class="waf" title="WhatsApp">'+WA(28)+'</a>';
+}
+
+function stepInd(cur){
+  var labs=['Tu pedido','Datos de entrega','Pedido recibido'];
+  var h='<div class="steps">';
+  for(var i=0;i<3;i++){
+    var cls=i<cur?'stp ok':i===cur?'stp on':'stp';
+    h+='<div class="'+cls+'"><div class="stp-n">'+(i<cur?I('check',14):(i+1))+'</div><span class="stp-l">'+labs[i]+'</span></div>';
+    if(i<2)h+='<div class="stp-line"></div>';
+  }
+  return h+'</div>';
+}
+
+function pcard(p){
+  var avBdg='';
+  if(!p.av) avBdg='<div class="pcard-bdg"><span class="bdg bdg-a">Agotado</span></div>';
+  else avBdg='<div class="pcard-bdg"><span class="bdg bdg-g">'+I('cc',12)+' Disponible</span></div>';
+
+  var priceStr='';
+  if(p.con) priceStr='<span class="pcard-price">Consultar</span><span class="pcard-unit"> · '+p.fu+'</span>';
+  else if(p.ps==='fija') priceStr='<span class="pcard-price">'+fmt(p.fp)+'</span><span class="pcard-unit"> · '+p.fu+'</span>';
+  else priceStr='<span class="pcard-price">'+fmt(p.pr)+'</span><span class="pcard-unit">/kg</span>';
+
+  var presNote='';
+  if(p.ps==='fija'&&!p.con) presNote='<div class="pcard-pres">Presentación fija</div>';
+
+  var btnCls='pcard-btn';
+  var btnTxt=I('cart',16)+' Agregar';
+  var btnAct='onclick="addToCart(\''+p.id+'\');event.stopPropagation()"';
+  if(!p.av){btnCls+=' off';btnTxt='Agotado';btnAct='';}
+  else if(p.con){btnTxt='Consultar';btnAct='onclick="window.open(\'https://wa.me/522722730007\',\'_blank\');event.stopPropagation()"';}
+
+  return '<div class="pcard" onclick="nav(\'detalle\',\''+p.id+'\')">'+
+    '<div class="pcard-img">'+avBdg+'<img src="'+p.img+'" alt="'+p.nm+'" loading="lazy"></div>'+
+    '<div class="pcard-body"><div class="pcard-name">'+p.nm+'</div>'+priceStr+presNote+'</div>'+
+    '<div class="pcard-act"><button class="'+btnCls+'" '+btnAct+'>'+btnTxt+'</button></div>'+
+  '</div>';
+}
+
+function addToCart(id){
+  var ex=S.cart.find(function(c){return c.id===id});
+  if(ex){ex.qty+=0.25;}
+  else{S.cart.push({id:id,qty:1});}
+  toast('Agregado al carrito');
+  render();
+}
+
+function updateQty(id,delta){
+  var c=S.cart.find(function(x){return x.id===id});
+  if(!c)return;
+  var p=P.find(function(x){return x.id===id});
+  if(p.ps==='fija'){
+    c.qty=Math.max(1,c.qty+delta);
+  } else {
+    c.qty=Math.max(p.mk||0.5,Math.round((c.qty+delta)*100)/100);
+  }
+  render();
+}
+
+function rmCart(id){
+  S.cart=S.cart.filter(function(c){return c.id!==id});
+  render();
+}
+
+/* ======== PAGE RENDERERS ======== */
+
+function pgInicio(){
+  return hdr('inicio')+
+  '<section class="hero"><div class="hero-bg"></div><div class="hero-overlay"></div>'+
+    '<div class="container" style="display:flex;justify-content:flex-end;width:100%;position:relative;z-index:1"><div class="hero-ct">'+
+      '<p class="hero-sub">Mariscos selectos · Orizaba</p>'+
+      '<h1 class="hero-t">Cada pieza elegida a mano.<br>Congelada en su punto.</h1>'+
+      '<div class="hero-del">'+I('truck',18)+' Entrega el mismo día en Orizaba, sujeta a disponibilidad.</div>'+
+      '<div class="hero-acts">'+
+        '<button class="btn btn-p btn-lg" onclick="nav(\'catalogo\')">'+I('grid',18)+' Ver catálogo</button>'+
+        '<a href="https://wa.me/522722730007" target="_blank" class="btn btn-o btn-lg">'+WA(18)+' Escríbenos por WhatsApp</a>'+
+      '</div>'+
+      '<p class="hero-tagline">Para tu mesa o tu cocina profesional</p>'+
+    '</div></div>'+
+  '</section>'+
+
+  '<section class="section"><div class="container">'+
+    '<h2 style="font-family:var(--fd);font-size:28px;text-align:center;margin-bottom:48px">Cómo funciona</h2>'+
+    '<div class="how">'+
+      '<div class="how-s"><div class="how-n">1</div><div class="how-ic">'+I('cart',28)+'</div><h4>Elige tus piezas</h4><p>Explora nuestro catálogo y agrega lo que necesites a tu pedido.</p></div>'+
+      '<div class="how-s"><div class="how-n">2</div><div class="how-ic">'+I('scale',28)+'</div><h4>Confirmamos peso y precio</h4><p>Pesamos cada pieza y te enviamos el monto exacto por WhatsApp.</p></div>'+
+      '<div class="how-s"><div class="how-n">3</div><div class="how-ic">'+I('truck',28)+'</div><h4>Entrega el mismo día</h4><p>Pagas y coordinamos la entrega a tu puerta en Orizaba.</p></div>'+
+    '</div>'+
+  '</div></section>'+
+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div class="icard icard-c" style="max-width:700px;margin:0 auto">'+I('info',20)+
+      '<p>El peso final y el precio se confirman por WhatsApp antes de cualquier cobro.</p>'+
+    '</div>'+
+  '</div></section>'+
+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">'+
+      '<h2 style="font-family:var(--fd);font-size:28px">Destacados del catálogo</h2>'+
+      '<a href="#catalogo" onclick="nav(\'catalogo\');return false" style="color:var(--copper);font-size:14px;font-weight:500">Ver todo '+I('ar',16)+'</a>'+
+    '</div>'+
+    '<div class="feat-grid">'+pcard(P[0])+pcard(P[2])+pcard(P[3])+pcard(P[5])+'</div>'+
+  '</div></section>'+
+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div class="about-sec">'+
+      '<div class="about-img"><img src="img/logo-blanco.png" alt="Plomada" style="width:120px;height:auto;opacity:.8;object-fit:contain"></div>'+
+      '<div class="about-ct">'+
+        '<h3>Más de 40 años de selección familiar.</h3>'+
+        '<p>Somos una familia de Veracruz con raíces en Alvarado. Desde hace más de cuatro décadas seleccionamos los mejores mariscos directo del puerto para tu mesa.</p>'+
+        '<a href="#nosotros" onclick="nav(\'nosotros\');return false">Conoce nuestra historia '+I('ar',14)+'</a>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+
+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div class="card" style="border-color:var(--brd-c)"><div class="comp-card">'+
+      '<div class="comp-ic">'+I('shield',24)+'</div>'+
+      '<div><h4 style="font-size:16px;font-weight:600;margin-bottom:4px">Compromiso Plomada</h4>'+
+        '<p style="font-size:14px;color:var(--t2);line-height:1.6">Cada pieza pasa por nuestra selección personal. Si algo no cumple nuestro estándar, lo reponemos o devolvemos tu dinero. Así de simple.</p>'+
+      '</div>'+
+    '</div></div>'+
+  '</div></section>'+
+
+  ftr()+waFloat();
+}
+
+function pgCatalogo(){
+  var cats=[{k:'todo',l:'Todo'},{k:'mariscos',l:'Camarón'},{k:'pescados',l:'Pescado'},{k:'especiales',l:'Mariscos especiales'},{k:'nuevos',l:'Nuevos'}];
+  var tabs='<div class="ftabs">';
+  cats.forEach(function(c){
+    tabs+='<button class="ftab'+(S.filter===c.k?' on':'')+'" onclick="S.filter=\''+c.k+'\';render()">'+c.l+'</button>';
+  });
+  tabs+='</div>';
+
+  var filtered=S.filter==='todo'?P:S.filter==='nuevos'?P.filter(function(p){return p.nw}):P.filter(function(p){return p.cat===S.filter});
+  var cards='<div class="pgrid">';
+  filtered.forEach(function(p){cards+=pcard(p)});
+  cards+='</div>';
+
+  return hdr('catalogo')+
+    '<section class="section"><div class="container">'+
+      '<h1 style="font-family:var(--fd);font-size:36px;margin-bottom:8px">Nuestra selección</h1>'+
+      '<p style="color:var(--t2);margin-bottom:32px">'+P.length+' piezas · Entrega en Orizaba</p>'+
+      tabs+cards+
+      '<div class="icard" style="margin-top:32px;max-width:700px">'+I('info',20)+
+        '<p>El monto final de las piezas por kilogramo se confirma con su peso exacto por WhatsApp antes de cobrar.</p>'+
+      '</div>'+
+    '</div></section>'+ftr()+waFloat();
+}
+
+function pgDetalle(){
+  var pid=S.pageArg||1;
+  var p=P.find(function(x){return x.id===pid});
+  if(!p){p=P[0];pid=1;}
+
+  var isVar=p.ps==='var';
+  var qty=S.detailQty;
+  if(isVar&&qty<(p.mk||0.5))qty=p.mk||0.5;
+  var sub=isVar?p.pr*qty:(p.fp||0);
+
+  var qtyCtrl='';
+  if(p.con){
+    qtyCtrl='';
+  } else if(isVar){
+    qtyCtrl='<div style="margin-top:8px"><p style="font-size:14px;font-weight:500;margin-bottom:8px">Cantidad solicitada</p>'+
+      '<div class="stepper"><button onclick="adjDet(-'+(p.sk||0.25)+')">'+I('minus',18)+'</button>'+
+      '<span class="stepper-val">'+qty.toFixed(2)+' kg</span>'+
+      '<button onclick="adjDet('+(p.sk||0.25)+')">'+I('plus',18)+'</button></div>'+
+      '<p style="font-size:12px;color:var(--t3);margin-top:6px">Mínimo '+(p.mk||0.5).toFixed(2)+' kg · Incrementos de '+(p.sk||0.25).toFixed(2)+' kg</p>'+
+    '</div>';
+  } else {
+    qtyCtrl='<div style="margin-top:8px"><p style="font-size:14px;font-weight:500;margin-bottom:8px">Unidades</p>'+
+      '<div class="stepper"><button onclick="adjDet(-1)">'+I('minus',18)+'</button>'+
+      '<span class="stepper-val">'+Math.round(qty)+'</span>'+
+      '<button onclick="adjDet(1)">'+I('plus',18)+'</button></div>'+
+      '<p style="font-size:12px;color:var(--t3);margin-top:6px">'+p.fu+'</p>'+
+    '</div>';
+  }
+
+  var priceStr='';
+  if(p.con) priceStr='<p style="font-size:24px;font-weight:700;color:var(--copper)">Consultar</p>';
+  else if(isVar) priceStr='<p style="font-size:28px;font-weight:700;color:var(--copper)">'+fmt(p.pr)+'<span style="font-size:16px;font-weight:400">/kg</span></p>';
+  else priceStr='<p style="font-size:28px;font-weight:700;color:var(--copper)">'+fmt(p.fp)+'</p><p style="font-size:14px;color:var(--t2)">· '+p.fu+'</p>';
+
+  var subCard='';
+  if(!p.con){
+    var subVal=isVar?p.pr*qty:(p.fp||0)*Math.round(qty);
+    subCard='<div class="card" style="padding:16px;margin-top:16px;display:flex;justify-content:space-between;align-items:center">'+
+      '<div><span style="font-size:14px;font-weight:500">Subtotal estimado</span>'+
+      (isVar?'<p style="font-size:12px;color:var(--t3)">El monto final depende del peso exacto de tu pieza.</p>':'')+'</div>'+
+      '<span style="font-size:22px;font-weight:700;color:var(--copper)">'+fmt(subVal)+'</span></div>';
+  }
+
+  var addBtn='';
+  if(p.con){
+    addBtn='<a href="https://wa.me/522722730007" target="_blank" class="btn btn-p btn-full btn-lg" style="margin-top:16px">'+WA(18)+' Consultar disponibilidad</a>';
+  } else if(p.av){
+    addBtn='<button class="btn btn-p btn-full btn-lg" style="margin-top:16px" onclick="addDetToCart()">'+I('cart',18)+' Agregar al carrito</button>';
+  } else {
+    addBtn='<button class="btn btn-p btn-full btn-lg" style="margin-top:16px;opacity:.5;cursor:default">'+I('cart',18)+' Agotado</button>';
+  }
+
+  return hdr('catalogo')+
+  '<section class="section"><div class="container">'+
+    '<div class="det-bc"><a href="#inicio" onclick="nav(\'inicio\');return false">'+I('home',14)+'</a>'+I('cr',14)+
+      '<a href="#catalogo" onclick="nav(\'catalogo\');return false">Catálogo</a>'+I('cr',14)+
+      '<span class="cur">'+p.nm+'</span></div>'+
+    '<div class="det-lay">'+
+      '<div class="det-img"><img src="'+p.img+'" alt="'+p.nm+'"></div>'+
+      '<div class="det-info">'+
+        '<h1 style="font-family:var(--fd);font-size:32px">'+p.nm+'</h1>'+
+        (p.av?'<span class="bdg bdg-g">'+I('cc',12)+' Disponible</span>':
+              '<span class="bdg bdg-a">Agotado</span>')+
+        priceStr+
+        '<p style="color:var(--t2)">'+p.desc+'</p>'+
+        qtyCtrl+subCard+addBtn+
+        '<button class="btn-ghost" onclick="nav(\'catalogo\')" style="margin-top:12px">'+I('al',16)+' Regresar al catálogo</button>'+
+        '<div class="det-feat">'+
+          '<div class="det-fi">'+I('snow',24)+'<span>Congelada en su punto</span></div>'+
+          '<div class="det-fi">'+I('shield',24)+'<span>Calidad selecta</span></div>'+
+          '<div class="det-fi">'+I('pin',24)+'<span>Entrega en Orizaba, Veracruz</span></div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+function adjDet(d){
+  var p=P.find(function(x){return x.id===(S.pageArg||1)});
+  if(!p)return;
+  if(p.ps==='var'){
+    S.detailQty=Math.max(p.mk||0.5,Math.round((S.detailQty+d)*100)/100);
+  } else {
+    S.detailQty=Math.max(1,Math.round(S.detailQty+d));
+  }
+  render();
+}
+
+function addDetToCart(){
+  var pid=S.pageArg;
+  if(!pid){toast('Producto no encontrado');return;}
+  var p=P.find(function(x){return x.id===pid});
+  var ex=S.cart.find(function(c){return c.id===pid});
+  if(ex){ex.qty=S.detailQty;}
+  else{S.cart.push({id:pid,qty:S.detailQty});}
+  S.detailQty=p.mk||0.5;
+  toast('Agregado al carrito');
+  nav('carrito');
+}
+
+function pgCarrito(){
+  if(S.cart.length===0){
+    return hdr('')+
+    '<section class="section"><div class="container">'+
+      '<div class="ph-page">'+
+        '<div>'+I('cart',48)+'</div>'+
+        '<h2>Tu carrito está vacío</h2>'+
+        '<p>Explora nuestro catálogo y agrega piezas a tu pedido.</p>'+
+        '<button class="btn btn-p" onclick="nav(\'catalogo\')">'+I('grid',18)+' Ver catálogo</button>'+
+      '</div>'+
+    '</div></section>'+ftr()+waFloat();
+  }
+
+  var sub=cartSub();
+  var sh=ship(sub);
+  var total=sub+sh;
+  var pct=Math.min(100,sub/800*100);
+  var freeMsg=sub>=800?
+    '<div style="display:flex;align-items:center;gap:6px;color:var(--green);font-size:14px;font-weight:500;margin-top:4px">'+I('cc',16)+' ¡Envío gratis aplicado!</div>':
+    '<p style="font-size:13px;color:var(--t2);margin-top:4px">Te faltan '+fmt(800-sub)+' para envío gratis</p>';
+
+  var items='';
+  S.cart.forEach(function(c){
+    var p=P.find(function(x){return x.id===c.id});
+    if(!p)return;
+    var isVar=p.ps==='var';
+    var iprice=isVar?p.pr*c.qty:(p.fp||0)*c.qty;
+    var meta=isVar?c.qty.toFixed(2)+' kg':Math.round(c.qty)+' '+p.fu;
+    var prInfo=isVar?fmt(p.pr)+'/kg = '+fmt(iprice)+' estimado':'<span class="bdg bdg-c" style="font-size:11px">Precio fijo</span>';
+
+    items+='<div class="ci">'+
+      '<div class="ci-img"><img src="'+p.img+'" alt="'+p.nm+'"></div>'+
+      '<div class="ci-info"><div class="ci-name">'+p.nm+'</div>'+
+        '<div class="ci-meta">'+meta+'</div>'+
+        '<div class="ci-meta">'+prInfo+'</div>'+
+        '<div class="ci-price">'+fmt(iprice)+'</div>'+
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:4px">'+
+          '<div class="stepper" style="max-width:160px">'+
+            '<button onclick="updateQty(\''+p.id+'\','+(isVar?-0.25:-1)+')">'+I('minus',16)+'</button>'+
+            '<span class="stepper-val" style="font-size:14px">'+(isVar?c.qty.toFixed(2)+' kg':Math.round(c.qty))+'</span>'+
+            '<button onclick="updateQty(\''+p.id+'\','+(isVar?0.25:1)+')">'+I('plus',16)+'</button>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<button class="ci-rm" onclick="rmCart(\''+p.id+'\')" title="Quitar">'+I('x',18)+'</button>'+
+    '</div>';
+  });
+
+  return hdr('')+
+  '<section class="section"><div class="container">'+
+    '<h1 style="font-family:var(--fd);font-size:32px;margin-bottom:24px">Tu pedido</h1>'+
+    stepInd(0)+
+    '<div class="ck-lay">'+
+      '<div>'+items+'</div>'+
+      '<div class="ord-sum">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500">Subtotal estimado</span><span style="font-size:18px;font-weight:700">'+fmt(sub)+'</span></div>'+
+        '<div class="ship-bar"><div class="ship-fill" style="width:'+pct+'%"></div></div>'+
+        freeMsg+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span>Envío:</span><span style="font-weight:600;'+(sh===0?'color:var(--green)':'')+'">'+
+          (sh===0?'Gratis':fmt(sh))+'</span></div>'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--brd)"><span style="font-weight:600;font-size:16px">Total estimado</span><span style="font-size:22px;font-weight:700;color:var(--copper)">'+fmt(total)+'</span></div>'+
+        '<div class="icard" style="margin-top:16px;border:1px solid var(--brd)">'+I('info',18)+'<p>El total de las piezas por kilogramo se confirma con su peso real por WhatsApp antes de cobrar.</p></div>'+
+        '<div class="icard icard-c" style="margin-top:8px">'+I('clock',18)+'<p>Nuestro horario de atención es de 7:00 a 14:00. Tu pedido será procesado el siguiente día hábil.</p></div>'+
+        '<button class="btn btn-p btn-full btn-lg" style="margin-top:16px" onclick="nav(\'datos\')">Continuar con el pedido '+I('ar',18)+'</button>'+
+        '<button class="btn-ghost btn-full" style="margin-top:8px;text-align:center;justify-content:center" onclick="nav(\'catalogo\')">Seguir viendo piezas</button>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+function pgDatos(){
+  var sub=cartSub();var sh=ship(sub);var total=sub+sh;
+
+  var sumItems='';
+  S.cart.forEach(function(c){
+    var p=P.find(function(x){return x.id===c.id});if(!p)return;
+    var isVar=p.ps==='var';
+    var iprice=isVar?p.pr*c.qty:(p.fp||0)*c.qty;
+    sumItems+='<div class="os-item"><img src="'+p.img+'" alt="'+p.nm+'"><div style="flex:1"><div style="font-size:14px;font-weight:500">'+p.nm+'</div><div style="font-size:12px;color:var(--t2)">'+(isVar?c.qty.toFixed(2)+' kg':Math.round(c.qty)+' '+p.fu)+'</div></div><div style="text-align:right;font-size:14px;font-weight:600;color:var(--copper)">'+fmt(iprice)+'<div style="font-size:11px;color:var(--t3)">'+(isVar?'estimado':'')+'</div></div></div>';
+  });
+
+  return hdr('')+
+  '<section class="section"><div class="container">'+
+    stepInd(1)+
+    '<div class="icard icard-c" style="margin-bottom:32px">'+I('clock',18)+'<p>Atendemos de 7:00 a 14:00. Procesaremos tu pedido el siguiente día hábil.</p></div>'+
+    '<h1 style="font-family:var(--fd);font-size:32px;margin-bottom:32px">Datos de entrega</h1>'+
+    '<div class="ck-lay">'+
+      '<div>'+
+        '<div class="frow">'+
+          '<div class="fg"><label class="fl">Nombre completo <span class="req">*</span></label><input class="fi" id="f-name" placeholder="Tu nombre"></div>'+
+          '<div class="fg"><label class="fl">Teléfono (WhatsApp) <span class="req">*</span></label><div style="display:flex;gap:8px"><span style="padding:12px;background:var(--bg-input);border:1px solid var(--brd);border-radius:var(--r);color:var(--t3)">+52</span><input class="fi" id="f-phone" placeholder="10 dígitos" style="flex:1"></div><span class="fh">Te confirmamos tu pedido a este número.</span></div>'+
+        '</div>'+
+        '<div class="frow">'+
+          '<div class="fg"><label class="fl">Dirección de entrega <span class="req">*</span></label><input class="fi" id="f-addr" placeholder="Calle y número"></div>'+
+          '<div class="fg"><label class="fl">Colonia <span class="req">*</span></label><input class="fi" id="f-col" placeholder="Colonia"></div>'+
+        '</div>'+
+        '<div class="fg"><label class="fl">Referencias de ubicación (opcional)</label><input class="fi" id="f-ref" placeholder="Entre calles, color de fachada..."></div>'+
+        '<div class="fg"><label class="fl">Notas del pedido (opcional)</label><textarea class="fi" id="f-notes" rows="3" placeholder="Horario de preferencia, instrucciones especiales"></textarea></div>'+
+        '<label class="chk-l" style="margin-bottom:24px"><input type="checkbox" id="f-privacy"> He leído y acepto el <a href="#privacidad" onclick="nav(\'privacidad\');return false">Aviso de Privacidad</a>.</label>'+
+        '<button class="btn btn-p btn-full btn-lg" onclick="submitOrder()">Enviar pedido</button>'+
+        '<p style="font-size:12px;color:var(--t3);margin-top:16px;text-align:center">No se realizará ningún cobro en este momento. Te contactamos por WhatsApp para confirmar peso, precio final y método de pago.</p>'+
+      '</div>'+
+      '<div class="ord-sum">'+
+        '<h3>Resumen del pedido</h3>'+sumItems+
+        '<div class="os-totals">'+
+          '<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Subtotal</span><span style="font-weight:600">'+fmt(sub)+'</span></div>'+
+          '<div class="ship-bar"><div class="ship-fill" style="width:'+(sub>=800?100:sub/800*100)+'%"></div></div>'+
+          (sub>=800?'<div style="display:flex;align-items:center;gap:4px;color:var(--green);font-size:13px;margin-bottom:8px">'+I('cc',14)+' ¡Envío gratis aplicado!</div>':'')+
+          '<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Envío:</span><span style="font-weight:600;'+(sh===0?'color:var(--green)':'')+'">'+
+            (sh===0?'Gratis':fmt(sh))+'</span></div>'+
+          '<div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--brd)"><span style="font-weight:600">Total estimado</span><span style="font-size:20px;font-weight:700;color:var(--copper)">'+fmt(total)+'</span></div>'+
+          '<p style="font-size:12px;color:var(--t3);margin-top:8px;display:flex;align-items:center;gap:4px">'+I('info',14)+' El monto final depende del peso real.</p>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+async function submitOrder(){
+  var nm=($('f-name')||{}).value||'';
+  var ph=($('f-phone')||{}).value||'';
+  var addr=($('f-addr')||{}).value||'';
+  var col=($('f-col')||{}).value||'';
+  var ref=($('f-ref')||{}).value||'';
+  var notes=($('f-notes')||{}).value||'';
+  if(!nm||!ph){toast('Completa nombre y teléfono');return;}
+  if(!addr||!col){toast('Completa la dirección de entrega');return;}
+  if(!($('f-privacy')||{}).checked){toast('Acepta el aviso de privacidad');return;}
+  /* Sin Supabase: generar número local */
+  if(!sbOk||!sb){
+    S.orderNum='#'+(Math.floor(Math.random()*900)+100);
+    S.orderPhone=ph;S.orderName=nm;S.cart=[];nav('recibido');return;
+  }
+  var btn=document.querySelector('.btn-full.btn-lg');
+  if(btn){btn.disabled=true;btn.textContent='Enviando...';}
+  try{
+    /* 1. Buscar o crear cliente */
+    var cliRes=await sb.from('clientes').select('id').eq('telefono',ph).maybeSingle();
+    var cliId;
+    if(cliRes.data){
+      cliId=cliRes.data.id;
+    }else{
+      var ins=await sb.from('clientes').insert({nombre:nm,telefono:ph,direccion:addr+', '+col,notas_internas:ref||null,tipo:'d2c'}).select('id').single();
+      if(ins.error){throw ins.error;}
+      cliId=ins.data.id;
+    }
+    /* 2. Calcular totales */
+    var sub=cartSub();var sh=ship(sub);var total=sub+sh;
+    /* 3. Crear pedido */
+    var pedRes=await sb.from('pedidos').insert({
+      cliente_id:cliId,tipo_cliente:'d2c',estado:'recibido',
+      total_estimado:total,direccion_entrega:addr+', '+col+(ref?' ('+ref+')':''),
+      notas:notes||null
+    }).select('id,numero').single();
+    if(pedRes.error){throw pedRes.error;}
+    /* 4. Crear items */
+    var items=S.cart.map(function(c){
+      var p=P.find(function(x){return x.id===c.id});
+      if(!p)return null;
+      var isVar=p.ps==='var';
+      return{
+        pedido_id:pedRes.data.id,producto_id:p.id,
+        cantidad_solicitada:isVar?c.qty:Math.round(c.qty),
+        unidad:isVar?'kg':'pieza',
+        precio_unitario_est:isVar?p.pr:(p.fp||0),
+        subtotal_est:isVar?p.pr*c.qty:(p.fp||0)*c.qty
+      };
+    }).filter(Boolean);
+    if(items.length){
+      var itRes=await sb.from('pedido_items').insert(items);
+      if(itRes.error){throw itRes.error;}
+    }
+    S.orderNum='#'+String(pedRes.data.numero).padStart(3,'0');
+    S.orderPhone=ph;
+    S.orderName=nm;
+    S.cart=[];
+    nav('recibido');
+  }catch(e){
+    console.error('Error al enviar pedido:',e);
+    toast('Error al enviar el pedido. Intenta de nuevo.');
+    if(btn){btn.disabled=false;btn.textContent='Enviar pedido';}
+  }
+}
+
+function pgRecibido(){
+  var sub=cartSub();var sh=ship(sub);var total=sub+sh;
+  var num=S.orderNum||'#047';
+  var last4=S.orderPhone?S.orderPhone.slice(-4):'****';
+
+  var items='';
+  S.cart.forEach(function(c){
+    var p=P.find(function(x){return x.id===c.id});if(!p)return;
+    var isVar=p.ps==='var';
+    var iprice=isVar?p.pr*c.qty:(p.fp||0)*c.qty;
+    items+='<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--brd)"><img src="'+p.img+'" alt="'+p.nm+'" style="width:60px;height:60px;border-radius:var(--r);object-fit:cover"><div style="flex:1"><div style="font-weight:500;font-size:14px">'+p.nm+'</div><div style="font-size:12px;color:var(--t2)">'+(isVar?c.qty.toFixed(2)+' kg':Math.round(c.qty)+' '+p.fu)+'</div></div><div style="text-align:right"><span style="font-weight:600;color:var(--copper)">'+fmt(iprice)+'</span><div style="font-size:11px;color:var(--t3)">'+(isVar?'(estimado)':'(precio fijo)')+'</div></div></div>';
+  });
+
+  return hdr('')+
+  '<section class="section"><div class="container" style="max-width:800px">'+
+    stepInd(2)+
+    '<div style="text-align:center;margin-bottom:32px">'+
+      '<div class="suc-ic">'+I('check',36)+'</div>'+
+      '<h1 style="font-family:var(--fd);font-size:36px;margin-bottom:8px">¡Pedido recibido!</h1>'+
+      '<p style="font-size:20px;color:var(--copper);font-weight:600;margin-bottom:12px">Pedido '+num+'</p>'+
+      '<span class="bdg bdg-c">'+I('clip',14)+' Nuevo · Pendiente de pesar</span>'+
+    '</div>'+
+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">'+
+      '<div class="card" style="padding:24px">'+
+        '<h3 style="font-size:16px;font-weight:600;margin-bottom:12px">Resumen del pedido</h3>'+items+
+        '<div style="display:flex;justify-content:space-between;padding:12px 0;align-items:center"><span>Envío:</span><span style="font-weight:600;color:var(--green)">'+
+          (sh===0?'Gratis':fmt(sh))+'</span></div>'+
+        (sh===0?'<div style="display:flex;align-items:center;gap:4px;color:var(--green);font-size:13px;margin-bottom:8px">'+I('cc',14)+' ¡Envío gratis aplicado!</div>':'')+
+        '<div style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--brd)"><span style="font-weight:600">Total estimado</span><span style="font-size:22px;font-weight:700;color:var(--copper)">'+fmt(total)+'</span></div>'+
+      '</div>'+
+
+      '<div>'+
+        '<h3 style="font-size:16px;font-weight:600;margin-bottom:16px">¿Qué sigue?</h3>'+
+        '<div class="wn-step"><div class="wn-n">1</div><p style="font-size:14px;color:var(--t2)">Pesamos tus piezas y calculamos el monto exacto.</p></div>'+
+        '<div class="wn-step"><div class="wn-n">2</div><p style="font-size:14px;color:var(--t2)">Te confirmamos por WhatsApp con el precio final.</p></div>'+
+        '<div class="wn-step"><div class="wn-n">3</div><p style="font-size:14px;color:var(--t2)">Pagas y coordinamos tu entrega.</p></div>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="icard icard-c" style="margin-top:24px">'+I('clock',18)+
+      '<p>Te contactaremos al número terminado en <strong>'+last4+'</strong> durante el próximo horario de atención: <strong>7:00–14:00</strong>.</p>'+
+    '</div>'+
+
+    '<div style="display:flex;gap:16px;margin-top:24px;flex-wrap:wrap;justify-content:center">'+
+      '<a href="https://wa.me/522722730007" target="_blank" class="btn btn-p">'+WA(18)+' Contactar por WhatsApp</a>'+
+      '<button class="btn btn-o" onclick="S.cart=[];nav(\'catalogo\')">'+I('grid',18)+' Volver al catálogo</button>'+
+      '<button class="btn-ghost" style="color:var(--red)" onclick="showCancelModal(\''+num+'\')">Cancelar pedido</button>'+
+    '</div>'+
+
+    '<div class="icard" style="margin-top:24px">'+I('info',18)+
+      '<p>Este pedido es una solicitud de cotización. Aún no se ha realizado ningún pago ni se ha confirmado el pedido.</p>'+
+    '</div>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+function showCancelModal(num){
+  $('modal-ov').classList.remove('hidden');
+  $('modal-ov').innerHTML='<div class="modal">'+
+    '<div class="modal-ic">'+I('trash',24)+'</div>'+
+    '<h3 style="font-size:20px;font-weight:600;margin-bottom:8px">¿Cancelar el pedido '+num+'?</h3>'+
+    '<p style="color:var(--t2);margin-bottom:24px">Avisaremos a Plomada de la cancelación por WhatsApp.</p>'+
+    '<button class="btn btn-o btn-full" onclick="$(\'modal-ov\').classList.add(\'hidden\')" style="margin-bottom:8px">Conservar pedido</button>'+
+    '<button class="btn btn-full" style="background:var(--red);color:#fff" onclick="S.cart=[];$(\'modal-ov\').classList.add(\'hidden\');nav(\'inicio\')">Sí, cancelar</button>'+
+  '</div>';
+}
+
+/* ---- ERP ---- */
+async function doLogin(){
+  var email=($('erp-user')||{}).value||'';
+  var pass=($('erp-pass')||{}).value||'';
+  if(!email||!pass){toast('Completa email y contraseña');return;}
+  if(!sbOk||!sb){toast('Base de datos no disponible');return;}
+  var btn=$('erp-login-btn');
+  if(btn){btn.disabled=true;btn.textContent='Iniciando...';}
+  var res=await sb.auth.signInWithPassword({email:email,password:pass});
+  if(res.error){
+    toast('Credenciales incorrectas');
+    if(btn){btn.disabled=false;btn.innerHTML=I('lock',18)+' Iniciar sesión';}
+    return;
+  }
+  var pRes=await sb.from('perfiles').select('*').eq('id',res.data.user.id).single();
+  if(!pRes.data||(['admin','staff'].indexOf(pRes.data.rol)===-1)){
+    toast('No tienes acceso al panel');
+    await sb.auth.signOut();
+    if(btn){btn.disabled=false;btn.innerHTML=I('lock',18)+' Iniciar sesión';}
+    return;
+  }
+  S.erp=true;
+  S.erpUserName=pRes.data.nombre||'Admin';
+  S.erpUserInitials=(pRes.data.nombre||'AD').split(' ').map(function(w){return w[0]}).join('').substring(0,2).toUpperCase();
+  S.erpUserRole=pRes.data.rol==='admin'?'Administrador':'Staff';
+  nav('erp-dash');
+  loadDashboard();
+}
+
+async function doLogout(){
+  if(sbOk&&sb){try{await sb.auth.signOut();}catch(e){}};
+  S.erp=false;S.erpMod='dashboard';S.erpUserName='';S.erpUserInitials='';S.erpUserRole='';S.dashData=null;
+  nav('inicio');
+}
+
+async function loadDashboard(){
+  if(!sbOk||!sb){S.dashData={pedidosHoy:[],masVendidos:[],stockBajo:[],ingresosMes:{total_pedidos:0,ingresos:0},totalClientes:0};render();return;}
+  try{
+    var results=await Promise.all([
+      sb.from('v_pedidos_hoy').select('*'),
+      sb.from('v_mas_vendidos').select('*').limit(5),
+      sb.from('v_stock_bajo').select('*'),
+      sb.from('v_ingresos_mes').select('*'),
+      sb.from('clientes').select('id',{count:'exact',head:true})
+    ]);
+    S.dashData={
+      pedidosHoy:results[0].data||[],
+      masVendidos:results[1].data||[],
+      stockBajo:results[2].data||[],
+      ingresosMes:results[3].data&&results[3].data[0]?results[3].data[0]:{total_pedidos:0,ingresos:0},
+      totalClientes:results[4].count||0
+    };
+  }catch(e){
+    console.error('Error dashboard:',e);
+    S.dashData={pedidosHoy:[],masVendidos:[],stockBajo:[],ingresosMes:{total_pedidos:0,ingresos:0},totalClientes:0};
+  }
+  render();
+}
+
+function pgErpLogin(){
+  return '<div class="erp-login">'+
+    '<div class="erp-login-card">'+
+      '<img src="img/logo-blanco.png" alt="Plomada">'+
+      '<h2>Panel administrativo</h2>'+
+      '<p>Ingresa tus credenciales para continuar.</p>'+
+      '<div class="fg"><label class="fl">Email</label><input class="fi" id="erp-user" type="email" placeholder="tu@email.com"></div>'+
+      '<div class="fg"><label class="fl">Contraseña</label><input class="fi" id="erp-pass" type="password" placeholder="*****"></div>'+
+      '<button class="btn btn-p btn-full btn-lg" id="erp-login-btn" onclick="doLogin()">'+I('lock',18)+' Iniciar sesión</button>'+
+      '<button class="btn-ghost" onclick="nav(\'inicio\')" style="margin-top:16px;justify-content:center;width:100%">'+I('al',16)+' Volver al sitio</button>'+
+    '</div>'+
+  '</div>';
+}
+
+function erpSB(active){
+  var items=[
+    {k:'dashboard',l:'Dashboard',i:'grid'},
+    {k:'pedidos',l:'Pedidos',i:'clip'},
+    {k:'inventario',l:'Inventario',i:'pkg'},
+    {k:'clientes',l:'Clientes',i:'users'},
+    {k:'facturacion',l:'Facturación',i:'receipt'},
+    {k:'reportes',l:'Reportes',i:'barchart'},
+    {k:'config',l:'Configuración',i:'gear'},
+  ];
+  var navH='';
+  items.forEach(function(it){
+    navH+='<a class="erp-ni'+(active===it.k?' on':'')+'" href="#erp-'+it.k+'" onclick="S.erpMod=\''+it.k+'\';nav(\'erp-dash\');return false">'+I(it.i,20)+' '+it.l+'</a>';
+  });
+
+  return '<aside class="erp-sb">'+
+    '<div class="erp-sb-logo"><img src="img/logo-blanco.png" alt="Plomada"></div>'+
+    '<nav class="erp-sb-nav">'+navH+'</nav>'+
+    '<div class="erp-sb-ft">'+
+      '<a href="#inicio" onclick="nav(\'inicio\');return false">'+I('ext',16)+' Ver sitio</a>'+
+      '<a href="#" onclick="doLogout();return false" class="erp-logout">'+I('lock',16)+' Cerrar sesión</a>'+
+      '<div class="erp-sb-user"><div class="erp-av">'+(S.erpUserInitials||'AD')+'</div><div class="erp-uinfo"><div class="nm">'+(S.erpUserName||'Admin')+'</div><div class="rl">'+(S.erpUserRole||'Administrador')+'</div></div></div>'+
+    '</div>'+
+  '</aside>';
+}
+
+function erpTop(){
+  var mod=S.erpMod||'dashboard';
+  var title=mod==='dashboard'?'Panel administrativo':mod.charAt(0).toUpperCase()+mod.slice(1);
+  return '<div class="erp-mh">'+
+      '<img src="img/logo-blanco.png" alt="Plomada" style="height:32px">'+
+      '<div style="display:flex;gap:12px;align-items:center">'+
+        '<a href="#" onclick="doLogout();return false" title="Cerrar sesión" style="color:var(--t3);display:flex;align-items:center;transition:color .2s">'+I('ext',18)+'</a>'+
+        '<button class="erp-notif">'+I('bell',20)+'<span class="erp-nb">3</span></button>'+
+        '<div class="erp-av" style="width:28px;height:28px;font-size:11px">'+(S.erpUserInitials||'AD')+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="erp-top">'+
+      '<div class="erp-bc">Mariscos Plomada / <span>'+title+'</span></div>'+
+      '<div class="erp-top-acts">'+
+        '<div class="erp-search">'+I('search',16)+'<input placeholder="Buscar pedido, cliente o producto..."></div>'+
+        '<button class="erp-notif">'+I('bell',20)+'<span class="erp-nb">3</span></button>'+
+        '<div class="erp-av">'+(S.erpUserInitials||'AD')+'</div>'+
+      '</div>'+
+    '</div>';
+}
+
+function pgErpDash(){
+  if(!S.erp){return pgErpLogin();}
+  var mod=S.erpMod||'dashboard';
+
+  if(mod!=='dashboard'){
+    var titles={pedidos:'Gestión de pedidos',inventario:'Inventario',clientes:'Clientes',facturacion:'Facturación',reportes:'Reportes',config:'Configuración'};
+    var content='<div class="erp-ct"><div class="ph-page" style="min-height:40vh">'+I(mod==='pedidos'?'clip':mod==='inventario'?'pkg':mod==='clientes'?'users':mod==='facturacion'?'receipt':mod==='reportes'?'barchart':'gear',48)+
+      '<h2>'+(titles[mod]||mod)+'</h2><p>Módulo en desarrollo. Próximamente disponible.</p>'+
+      '<button class="btn btn-oc" onclick="S.erpMod=\'dashboard\';render()">'+I('al',16)+' Volver al dashboard</button>'+
+    '</div></div>';
+
+    return '<div class="erp-lay">'+erpSB(mod)+'<div class="erp-main">'+erpTop()+content+erpMTabs(mod)+'</div></div>';
+  }
+
+  var d=S.dashData||{pedidosHoy:[],masVendidos:[],stockBajo:[],ingresosMes:{total_pedidos:0,ingresos:0},totalClientes:0};
+  var hoy=new Date();
+  var dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  var meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var fechaStr=dias[hoy.getDay()]+', '+hoy.getDate()+' de '+meses[hoy.getMonth()]+' de '+hoy.getFullYear();
+
+  /* KPIs */
+  var nPedHoy=d.pedidosHoy.length;
+  var ingMes=d.ingresosMes.ingresos||0;
+  var nStockBajo=d.stockBajo.length;
+
+  /* Tabla de pedidos recientes */
+  var pedRows='';
+  if(d.pedidosHoy.length===0){
+    pedRows='<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:24px">Sin pedidos hoy</td></tr>';
+  }else{
+    d.pedidosHoy.forEach(function(p){
+      var estadoCls=p.estado==='recibido'?'bdg-g':p.estado==='confirmado'?'bdg-c':p.estado==='en_preparacion'?'bdg-a':p.estado==='en_camino'?'bdg-b':p.estado==='entregado'?'bdg-gr':'bdg-g';
+      var estadoLbl=p.estado==='recibido'?'Nuevo':p.estado==='confirmado'?'Confirmado':p.estado==='en_preparacion'?'En preparación':p.estado==='en_camino'?'En camino':p.estado==='entregado'?'Entregado':p.estado;
+      var hr=p.created_at?new Date(p.created_at).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'--';
+      pedRows+='<tr><td>#'+String(p.numero).padStart(3,'0')+'</td><td>'+(p.cliente||'--')+'</td><td>'+(p.num_items||0)+'</td><td>'+fmt(Number(p.total_estimado)||0)+'</td><td><span class="bdg '+estadoCls+'">'+estadoLbl+'</span></td><td>'+hr+'</td></tr>';
+    });
+  }
+
+  /* Más vendidos */
+  var mvH='';
+  if(d.masVendidos.length===0){
+    mvH='<p style="color:var(--t3);font-size:13px;text-align:center;padding:16px 0">Sin datos aún</p>';
+  }else{
+    var maxV=d.masVendidos[0]?Number(d.masVendidos[0].total_vendido_kg)||1:1;
+    d.masVendidos.forEach(function(mv){
+      var val=Number(mv.total_vendido_kg)||0;
+      var pct=Math.round(val/maxV*100);
+      mvH+='<div class="bci"><span class="bc-lb">'+mv.nombre+'</span><div class="bc-bar"><div class="bc-fill" style="width:'+pct+'%"></div></div><span class="bc-val">'+val.toFixed(1)+'</span></div>';
+    });
+  }
+
+  /* Alertas: stock bajo */
+  var alertH='';
+  if(nStockBajo===0){
+    alertH='<div class="alert-i"><span class="alert-ic" style="color:var(--green)">'+I('cc',18)+'</span><span style="font-size:14px;color:var(--t2)">Todo el inventario en orden</span></div>';
+  }else{
+    d.stockBajo.forEach(function(sb_item){
+      var col=sb_item.disponible?'var(--amber)':'var(--red)';
+      var txt=sb_item.nombre+': '+Number(sb_item.stock_kg).toFixed(1)+' kg'+(sb_item.disponible?'':' · Agotado');
+      alertH+='<div class="alert-i"><span class="alert-ic" style="color:'+col+'">'+I('warn',18)+'</span><span style="font-size:14px;color:var(--t2)">'+txt+'</span></div>';
+    });
+  }
+
+  var dashboard='<div class="erp-ct">'+
+    '<div class="erp-ch"><div><h1>Dashboard</h1><div class="date">'+fechaStr+'</div></div>'+
+      '<button class="btn btn-sm btn-o" onclick="loadDashboard()">'+I('refresh',14)+' Actualizar</button></div>'+
+
+    '<div class="kpi-g">'+
+      '<div class="kpi"><div class="kpi-lb">Pedidos hoy</div><div class="kpi-v">'+nPedHoy+'</div><div class="kpi-sub">Recibidos hoy</div></div>'+
+      '<div class="kpi"><div class="kpi-lb">Ingresos del mes</div><div class="kpi-v">'+fmt(ingMes)+'</div><div class="kpi-sub">'+(d.ingresosMes.total_pedidos||0)+' pedidos</div></div>'+
+      '<div class="kpi"><div class="kpi-lb">Clientes registrados</div><div class="kpi-v">'+d.totalClientes+'</div><div class="kpi-sub">Total acumulado</div></div>'+
+      '<div class="kpi"><div class="kpi-lb">Stock bajo</div><div class="kpi-v" style="color:'+(nStockBajo>0?'var(--amber)':'var(--green)')+'">'+nStockBajo+'</div><div class="kpi-ch'+(nStockBajo>0?' dn':'')+'" style="color:'+(nStockBajo>0?'var(--amber)':'var(--green)')+'">'+I(nStockBajo>0?'warn':'cc',12)+' '+(nStockBajo>0?'Revisar inventario':'Todo bien')+'</div></div>'+
+    '</div>'+
+
+    '<div style="display:grid;grid-template-columns:2fr 1fr;gap:24px">'+
+      '<div class="card" style="padding:24px">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3 style="font-size:16px;font-weight:600">Pedidos recientes</h3><a href="#" onclick="S.erpMod=\'pedidos\';render();return false" style="font-size:13px;color:var(--copper)">Ver todos '+I('ar',14)+'</a></div>'+
+        '<table class="dtbl"><thead><tr><th>#</th><th>Cliente</th><th>Piezas</th><th>Estimado</th><th>Estado</th><th>Hora</th></tr></thead><tbody>'+pedRows+'</tbody></table>'+
+      '</div>'+
+
+      '<div style="display:flex;flex-direction:column;gap:24px">'+
+        '<div class="card" style="padding:24px">'+
+          '<h3 style="font-size:16px;font-weight:600;margin-bottom:16px">Más vendidos <span style="font-size:12px;color:var(--t3);font-weight:400">Últimos 30 días</span></h3>'+mvH+
+        '</div>'+
+
+        '<div class="card" style="padding:24px">'+
+          '<h3 style="font-size:16px;font-weight:600;margin-bottom:12px">Alertas de inventario</h3>'+alertH+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    '<div style="display:flex;gap:16px;margin-top:24px">'+
+      '<button class="btn btn-p" onclick="S.erpMod=\'pedidos\';render()">Ver pedidos '+I('ar',16)+'</button>'+
+      '<button class="btn btn-o" onclick="S.erpMod=\'inventario\';render()">Ver inventario '+I('ar',16)+'</button>'+
+    '</div>'+
+  '</div>';
+
+  return '<div class="erp-lay">'+erpSB('dashboard')+'<div class="erp-main">'+erpTop()+dashboard+erpMTabs('dashboard')+'</div></div>';
+}
+
+function erpMTabs(active){
+  var tabs=[{k:'dashboard',l:'Resumen',i:'grid'},{k:'pedidos',l:'Pedidos',i:'clip'},{k:'inventario',l:'Inventario',i:'pkg'},{k:'more',l:'Más',i:'menu'}];
+  var h='<div class="erp-mt">';
+  tabs.forEach(function(t){
+    h+='<a class="erp-mtab'+(active===t.k?' on':'')+'" href="#" onclick="S.erpMod=\''+t.k+'\';render();return false">'+I(t.i,20)+'<span>'+t.l+'</span></a>';
+  });
+  return h+'</div>';
+}
+
+function pgNosotros(){
+  return hdr('nosotros')+
+  '<section class="section"><div class="container">'+
+    '<div class="nos-hero">'+
+      '<h1>Mariscos con Historia</h1>'+
+      '<p>Más de 40 años seleccionando los mejores mariscos del Golfo de México para las mesas de Veracruz.</p>'+
+    '</div>'+
+    '<div class="nos-story">'+
+      '<div class="nos-txt">'+
+        '<h2>Nuestra historia</h2>'+
+        '<p>Mi abuelo forjó un legado que marcó el mercado de mariscos en Veracruz, ganándose el respeto y la confianza de toda la comunidad. Creó un negocio basado en la calidad, el apoyo mutuo y el servicio cercano.</p>'+
+        '<p>Desde niño, crecí entre esos pasillos, aprendiendo el valor de cada cliente y la satisfacción de verlos felices con su compra.</p>'+
+        '<p>Hoy, con esa herencia, decidí innovar para acercar esa tradición a un público joven y moderno. Así nació <strong>Mariscos Plomada</strong>: una boutique de mariscos que selecciona cuidadosamente cada pieza, ofreciendo frescura y calidad en cada corte, que hacen fácil y especial cada platillo.</p>'+
+      '</div>'+
+      '<div class="nos-visual">'+
+        '<img src="img/logo-blanco.png" alt="Plomada">'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<h2 style="font-family:var(--fd);font-size:28px;text-align:center;margin-bottom:32px">Lo que nos define</h2>'+
+    '<div class="nos-vals">'+
+      '<div class="nos-val">'+
+        '<div class="nos-val-ic">'+I('star',24)+'</div>'+
+        '<h3>Selección rigurosa</h3>'+
+        '<p>Cada pieza pasa por un proceso de selección manual. Solo lo mejor del puerto llega a tu mesa.</p>'+
+      '</div>'+
+      '<div class="nos-val">'+
+        '<div class="nos-val-ic">'+I('heart',24)+'</div>'+
+        '<h3>Tradición familiar</h3>'+
+        '<p>Cuatro décadas de conocimiento, raíces en Alvarado, Veracruz, y el compromiso de una familia que vive del mar.</p>'+
+      '</div>'+
+      '<div class="nos-val">'+
+        '<div class="nos-val-ic">'+I('map',24)+'</div>'+
+        '<h3>Del puerto a tu puerta</h3>'+
+        '<p>Mariscos frescos del Golfo de México, seleccionados en el puerto y entregados el mismo día en Orizaba.</p>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div class="nos-cta">'+
+      '<h2 style="font-family:var(--fd);font-size:24px;margin-bottom:12px">Nuestra visión</h2>'+
+      '<p style="max-width:600px;margin:0 auto 24px">Revolucionar la forma de pedir mariscos en Orizaba, haciendo que cada comida sea una experiencia memorable.</p>'+
+      '<button class="btn btn-p" onclick="nav(\'catalogo\')">'+I('grid',16)+' Ver nuestro catálogo</button>'+
+    '</div>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+function pgB2B(){
+  return hdr('b2b')+
+  '<section class="section"><div class="container">'+
+    '<div class="b2b-hero">'+
+      '<h1>Para tu negocio</h1>'+
+      '<p>Producto consistente, entrega flexible, sin sorpresas. Mariscos Plomada es tu aliado para ofrecer calidad a tus clientes.</p>'+
+    '</div>'+
+    '<div class="b2b-props">'+
+      '<div class="b2b-prop">'+
+        '<div class="b2b-prop-ic">'+I('check',24)+'</div>'+
+        '<h3>Selección estandarizada</h3>'+
+        '<p>Piezas con gramaje y calidad consistente para que tu menú siempre tenga el mismo nivel.</p>'+
+      '</div>'+
+      '<div class="b2b-prop">'+
+        '<div class="b2b-prop-ic">'+I('truck',24)+'</div>'+
+        '<h3>Entrega el mismo día</h3>'+
+        '<p>Pedidos realizados antes de las 14:00 se entregan el mismo día en la zona de Orizaba.</p>'+
+      '</div>'+
+      '<div class="b2b-prop">'+
+        '<div class="b2b-prop-ic">'+I('tag',24)+'</div>'+
+        '<h3>Sin pedido mínimo</h3>'+
+        '<p>Pide lo que necesites, cuando lo necesites. Sin compromisos de volumen.</p>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div class="b2b-consig">'+
+      '<div class="b2b-consig-ic">'+I('handshake',24)+'</div>'+
+      '<div>'+
+        '<h3 style="font-size:16px;font-weight:600;margin-bottom:8px">Producto en consignación</h3>'+
+        '<p style="color:var(--t2);font-size:14px;line-height:1.6;margin:0">Ofrecemos producto en consignación para que pruebes sin compromiso: pagas solo lo que uses, lo que no abras lo recogemos.</p>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div class="b2b-form">'+
+      '<h3>Contáctanos</h3>'+
+      '<p>Déjanos tus datos y un asesor se comunicará contigo.</p>'+
+      '<div class="b2b-field"><label>Nombre del negocio</label><input type="text" placeholder="Restaurante El Mar"></div>'+
+      '<div class="b2b-field"><label>Persona de contacto</label><input type="text" placeholder="Tu nombre"></div>'+
+      '<div class="b2b-field"><label>Teléfono o WhatsApp</label><input type="tel" placeholder="272 000 0000"></div>'+
+      '<div class="b2b-field"><label>Tipo de negocio</label>'+
+        '<select><option value="">Selecciona...</option><option>Restaurante</option><option>Coctelería / Marisquería</option><option>Hotel</option><option>Catering / Eventos</option><option>Otro</option></select>'+
+      '</div>'+
+      '<div class="b2b-field"><label>Mensaje (opcional)</label><textarea placeholder="Cuéntanos qué piezas te interesan o si tienes alguna duda..."></textarea></div>'+
+      '<button class="btn btn-p" style="width:100%" onclick="alert(\'Formulario enviado (prototipo). En producción esto se conectará a WhatsApp Business.\')">'+I('mail',16)+' Enviar solicitud</button>'+
+    '</div>'+
+    '<div class="b2b-cta-sec">'+
+      '<p style="color:var(--t2);margin-bottom:16px">O escríbenos directo por WhatsApp</p>'+
+      '<a href="https://wa.me/522722730007?text=Hola%2C%20me%20interesa%20el%20servicio%20B2B%20de%20Mariscos%20Plomada" target="_blank" class="ct-wa-btn">'+I('wa',20)+' Escribir por WhatsApp</a>'+
+    '</div>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+function pgContacto(){
+  return hdr('contacto')+
+  '<section class="section"><div class="container">'+
+    '<div class="ct-hero">'+
+      '<h1>Contacto</h1>'+
+      '<p>Estamos para ayudarte. Escríbenos, llámanos o visítanos en Orizaba.</p>'+
+    '</div>'+
+    '<div class="ct-cards">'+
+      '<div class="ct-card">'+
+        '<div class="ct-card-ic">'+I('phone',24)+'</div>'+
+        '<h3>Teléfono</h3>'+
+        '<p>Llámanos o manda mensaje para hacer tu pedido o resolver cualquier duda.</p>'+
+        '<a href="tel:+522722730007">272 273 0007 '+I('ar',14)+'</a>'+
+      '</div>'+
+      '<div class="ct-card">'+
+        '<div class="ct-card-ic">'+I('clock',24)+'</div>'+
+        '<h3>Horario</h3>'+
+        '<p>Atendemos pedidos de lunes a sábado. Entrega el mismo día en Orizaba.</p>'+
+        '<span style="color:var(--copper);font-weight:500;font-size:14px">7:00 — 14:00</span>'+
+      '</div>'+
+      '<div class="ct-card">'+
+        '<div class="ct-card-ic">'+I('pin',24)+'</div>'+
+        '<h3>Ubicación</h3>'+
+        '<p>Operamos desde Orizaba, Veracruz. Entrega a domicilio en la zona.</p>'+
+        '<span style="color:var(--copper);font-weight:500;font-size:14px">Orizaba, Veracruz</span>'+
+      '</div>'+
+    '</div>'+
+  '</div></section>'+
+  '<section class="section" style="padding-top:0"><div class="container">'+
+    '<div class="ct-wa-sec">'+
+      '<h2 style="font-family:var(--fd);font-size:24px;margin-bottom:12px">La forma más rápida de contactarnos</h2>'+
+      '<p style="color:var(--t2);margin-bottom:24px">Escríbenos por WhatsApp y te respondemos al momento.</p>'+
+      '<a href="https://wa.me/522722730007?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" class="ct-wa-btn">'+I('wa',20)+' Abrir WhatsApp</a>'+
+    '</div>'+
+  '</div></section>'+
+  '<section class="section" style="padding-top:0"><div class="container" style="text-align:center">'+
+    '<a href="https://instagram.com/mariscosplomada" target="_blank" style="color:var(--copper);font-weight:500;display:inline-flex;align-items:center;gap:8px;font-size:16px">'+I('ig',18)+' Síguenos en Instagram: @mariscosplomada</a>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+function pgPrivacidad(){
+  return hdr('')+
+  '<section class="section"><div class="container" style="max-width:800px">'+
+    '<h1 style="font-family:var(--fd);font-size:32px;margin-bottom:24px">Aviso de Privacidad</h1>'+
+    '<div class="card" style="padding:32px">'+
+      '<p style="color:var(--t2);line-height:1.8;margin-bottom:16px">En Mariscos Plomada, con domicilio en Orizaba, Veracruz, somos responsables del uso y protección de sus datos personales.</p>'+
+      '<p style="color:var(--t2);line-height:1.8;margin-bottom:16px">Los datos personales que recabamos (nombre, teléfono, dirección de entrega) son utilizados únicamente para procesar y entregar su pedido, y para comunicarnos con usted respecto al mismo.</p>'+
+      '<p style="color:var(--t2);line-height:1.8;margin-bottom:16px">No compartimos, vendemos ni transferimos sus datos personales a terceros sin su consentimiento, salvo lo requerido por ley.</p>'+
+      '<p style="color:var(--t2);line-height:1.8">Para ejercer sus derechos ARCO, contacte a: 272 273 0007 o por WhatsApp.</p>'+
+    '</div>'+
+    '<button class="btn btn-ghost" onclick="history.back()" style="margin-top:16px">'+I('al',16)+' Regresar</button>'+
+  '</div></section>'+ftr()+waFloat();
+}
+
+/* ======== RENDER ======== */
+function render(){
+  var app=$('app');
+  var pg=S.page;
+  var html='';
+
+  if(pg==='inicio') html=pgInicio();
+  else if(pg==='catalogo') html=pgCatalogo();
+  else if(pg==='detalle') html=pgDetalle();
+  else if(pg==='carrito') html=pgCarrito();
+  else if(pg==='datos') html=pgDatos();
+  else if(pg==='recibido') html=pgRecibido();
+  else if(pg==='erp-login') html=pgErpLogin();
+  else if(pg==='erp-dash') html=pgErpDash();
+  else if(pg==='nosotros') html=pgNosotros();
+  else if(pg==='b2b') html=pgB2B();
+  else if(pg==='contacto') html=pgContacto();
+  else if(pg==='privacidad') html=pgPrivacidad();
+  else html=pgInicio();
+
+  app.innerHTML=html;
+
+  // Update mobile menu
+  var mmNav=$('mmenu').querySelector('nav');
+  mmNav.innerHTML=
+    '<a href="#catalogo" onclick="nav(\'catalogo\');toggleMenu();return false">Catálogo</a>'+
+    '<a href="#nosotros" onclick="nav(\'nosotros\');toggleMenu();return false">Nosotros</a>'+
+    '<a href="#b2b" onclick="nav(\'b2b\');toggleMenu();return false">B2B</a>'+
+    '<a href="#contacto" onclick="nav(\'contacto\');toggleMenu();return false">Contacto</a>'+
+    '<a href="#erp-login" onclick="nav(\'erp-login\');toggleMenu();return false" style="margin-top:24px;padding-top:24px;border-top:1px solid var(--brd);font-size:16px;color:var(--t3)">'+I('lock',18)+' Panel administrativo</a>';
+
+  // Close mobile menu btn
+  var mmTop=$('mmenu').querySelector('.mmenu-top button');
+  if(mmTop)mmTop.innerHTML=I('x',28);
+}
+
+/* ======== INIT ======== */
+S.detailQty=0.5;
+
+(async function init(){
+  /* Renderizar inmediatamente con datos de respaldo */
+  render();
+  /* Intentar cargar productos desde Supabase */
+  await loadProducts();
+  /* Verificar sesión existente (admin que recarga la página) */
+  if(!sbOk||!sb)return;
+  var sess=await sb.auth.getSession();
+  if(sess.data&&sess.data.session){
+    var uid=sess.data.session.user.id;
+    var pRes=await sb.from('perfiles').select('*').eq('id',uid).single();
+    if(pRes.data&&(['admin','staff'].indexOf(pRes.data.rol)!==-1)){
+      S.erp=true;
+      S.erpUserName=pRes.data.nombre||'Admin';
+      S.erpUserInitials=(pRes.data.nombre||'AD').split(' ').map(function(w){return w[0]}).join('').substring(0,2).toUpperCase();
+      S.erpUserRole=pRes.data.rol==='admin'?'Administrador':'Staff';
+    }
+  }
+})();
+</script>
+</body>
+</html>
